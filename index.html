@@ -254,41 +254,50 @@ body{
   </aside>
 </main>
 <script>
-const R=[
-  {ch:'CH 01',cat:'tv',lang:'HTML',name:'karincatube',desc:'Türkçe retro TV: Yeşilçam, TRT arşiv, belgesel, eğitim, eski filmler (Android TV + web).',repo:'[invalid URL]',live:'https://fenerhotspur.github.io/karincatube/'},
-  {ch:'CH 02',cat:'tv',lang:'HTML',name:'anttube',desc:'AntTube Web – iPad, tarayıcı ve Android TV için Teletext menülü retro TV deneyimi.',repo:'[invalid URL]',live:'https://fenerhotspur.github.io/anttube/'},
-  {ch:'CH 03',cat:'tv',lang:'Java',name:'anttube-one',desc:'AntTube için Java tabanlı Android TV / cihaz istemcisi.',repo:'https://github.com/FenerHotspur/anttube-one'},
-  {ch:'CH 04',cat:'dev',lang:'Terminal',name:'FenerHotspur',desc:'SefBlood Systems – project terminal ve GitHub profil vitrini.',repo:'https://github.com/FenerHotspur/FenerHotspur'},
-  {ch:'CH 05',cat:'dev',lang:'TypeScript',name:'Holte',desc:'TypeScript ile geliştirilen uygulama deposu.',repo:'https://github.com/FenerHotspur/Holte'},
-  {ch:'CH 06',cat:'dev',lang:'TypeScript',name:'Bbliotek',desc:'Library – TypeScript tabanlı kütüphane ve arşiv projesi.',repo:'https://github.com/FenerHotspur/Bbliotek'},
-  {ch:'CH 07',cat:'dev',lang:'Repo',name:'alpison',desc:'by ram – deneysel proje deposu.',repo:'https://github.com/FenerHotspur/alpison'}
+const BASE = 'https://github.com/FenerHotspur/';
+const IO = 'https://fenerhotspur.github.io/';
+const R = [
+  {ch:'CH 01',cat:'tv',lang:'HTML',name:'karincatube',desc:'Türkçe retro TV: Yeşilçam, TRT arşiv, belgesel, eğitim, eski filmler (Android TV + web).',hasLive:true},
+  {ch:'CH 02',cat:'tv',lang:'HTML',name:'anttube',desc:'AntTube Web – iPad, tarayıcı ve Android TV için Teletext menülü retro TV deneyimi.',hasLive:true},
+  {ch:'CH 03',cat:'tv',lang:'Java',name:'anttube-one',desc:'AntTube için Java tabanlı Android TV / cihaz istemcisi.',hasLive:false},
+  {ch:'CH 04',cat:'dev',lang:'Terminal',name:'FenerHotspur',desc:'SefBlood Systems – project terminal ve GitHub profil vitrini.',hasLive:false},
+  {ch:'CH 05',cat:'dev',lang:'TypeScript',name:'Holte',desc:'TypeScript ile geliştirilen uygulama deposu.',hasLive:false},
+  {ch:'CH 06',cat:'dev',lang:'TypeScript',name:'Bbliotek',desc:'Library – TypeScript tabanlı kütüphane ve arşiv projesi.',hasLive:false},
+  {ch:'CH 07',cat:'dev',lang:'Repo',name:'alpison',desc:'by ram – deneysel proje deposu.',hasLive:false}
 ];
-let cur=0,cat='all';
+let cur = 0, cat = 'all';
 function draw(){
-  const list=R.filter(x=>cat==='all'||[invalid URL]===cat);
-  document.getElementById('grid').innerHTML=[invalid URL]((x,i)=>`
-    <article class="card ${i===cur?'sel':''}" onclick="cur=${i};draw()">
-      <div>
-        <div class="ch"><span>${[invalid URL]}</span><span>${x.lang}</span></div>
-        <h3>${[invalid URL]}</h3>
-        <p>${x.desc}</p>
-      </div>
-      <div class="links">
-        <a class="btn" href="${x.repo}" target="_blank" rel="noopener">REPO</a>
-        ${[invalid URL]?`<a class="btn live" href="${[invalid URL]}" target="_blank" rel="noopener">CANLI</a>`:''}
-      </div>
-    </article>`).join('');
+  const list = [];
+  for(let i=0; i<R.length; i++){
+    if(cat==='all' || R[i]['cat']===cat) list.push(R[i]);
+  }
+  let html = '';
+  for(let i=0; i<list.length; i++){
+    const x = list[i];
+    const repoUrl = BASE + x['name'];
+    const liveUrl = x['hasLive'] ? (IO + x['name'] + '/') : '';
+    html += '<article class="card '+(i===cur?'sel':'')+'" onclick="cur='+i+';draw()">'
+      + '<div><div class="ch"><span>'+x['ch']+'</span><span>'+x['lang']+'</span></div>'
+      + '<h3>'+x['name']+'</h3><p>'+x['desc']+'</p></div>'
+      + '<div class="links"><a class="btn" href="'+repoUrl+'" target="_blank" rel="noopener">REPO</a>'
+      + (liveUrl ? '<a class="btn live" href="'+liveUrl+'" target="_blank" rel="noopener">CANLI</a>' : '')
+      + '</div></article>';
+  }
+  document.getElementById('grid').innerHTML = html;
 }
 function go(c,el,p){
-  cat=c;cur=0;
+  cat=c; cur=0;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
   el.classList.add('on');
   document.getElementById('pg').textContent=p;
   draw();
 }
 function step(d){
-  const n=R.filter(x=>cat==='all'||[invalid URL]===cat).length;
-  cur=(cur+d+n)%n;
+  let n = 0;
+  for(let i=0; i<R.length; i++){
+    if(cat==='all' || R[i]['cat']===cat) n++;
+  }
+  cur = (cur + d + n) % n;
   draw();
 }
 function fx(m){document.body.setAttribute('data-fx',m)}
