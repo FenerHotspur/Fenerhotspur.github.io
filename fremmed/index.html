@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>fremmed. — isim yok, fotoğraf yok, sadece vibe</title>
+<meta name="description" content="Anonim bire bir yazılı sohbet. İsim yok, fotoğraf yok. İkiniz de Bağlan'a basınca sosyal hesaplarınızı paylaşın.">
+<meta name="theme-color" content="#ffd9ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1026" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="fremmed.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#fff5fa; --bg2:#ffe6f2; --card:#ffffff; --ink:#3a1f3d; --mute:#8a6a8e;
+  --brand:#ff5fa8; --brand2:#ffb3d6; --lav:#ffd9ec; --line:#ffd3e8;
+  --pink:#ff7eb9; --yellow:#ffd84d; --blue:#7cc7ff; --purple:#b48cff; --green:#4fd18b;
+  --me:linear-gradient(135deg,#ff7eb9,#b48cff); --meInk:#fff; --them:#fff4c7; --themInk:#3a1f3d;
+  --ok:#3cc47c; --bad:#ff4d6d; --r:26px;
+  --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom);
+  --sal:env(safe-area-inset-left); --sar:env(safe-area-inset-right);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#1e1026; --bg2:#2d1a38; --card:#271632; --ink:#ffeef8; --mute:#cfa9d6;
+  --brand:#ff7eb9; --brand2:#a0457a; --lav:#3b2148; --line:#3f2550;
+  --them:#3b2d1a; --themInk:#fff1c2; color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--brand)}
+.hidden{display:none!important}
+
+/* banner + header */
+.banner{display:block;text-align:center;font-size:13px;padding:calc(8px + var(--sat)) 16px 8px;background:var(--ink);color:var(--bg);text-decoration:none}
+.banner b{color:var(--lav)}
+[data-theme="dark"] .banner b{color:var(--brand)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;
+  padding:10px max(16px,var(--sar)) 10px max(16px,var(--sal));
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);
+  border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.04em}
+.logo span{color:var(--brand)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--bg2);color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.dot.off{background:var(--mute);box-shadow:none}
+.sp{flex:1}
+.icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--bg2)}
+.icon-btn:active{transform:scale(.94)}
+select.lang{appearance:none;-webkit-appearance:none;height:40px;border-radius:12px;border:0;background:var(--bg2);padding:0 12px;font-weight:600;font-size:14px}
+
+/* home */
+main{max-width:1100px;margin:0 auto;padding:20px max(16px,var(--sar)) calc(28px + var(--sab)) max(16px,var(--sal))}
+.grid{display:grid;gap:22px}
+@media (min-width:820px){ .grid{grid-template-columns:1fr 1fr;align-items:start;gap:36px} .sticky{position:sticky;top:84px} }
+h1{font-size:clamp(34px,8.5vw,58px);line-height:1.02;letter-spacing:-.045em;margin:6px 0 12px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),#ff7ac6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:17px;line-height:1.45;margin:0 0 18px}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 20px 50px -25px rgba(90,60,200,.45)}
+.mock-h{display:flex;align-items:center;gap:10px;padding:4px 4px 12px;border-bottom:1px solid var(--line)}
+.ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--lav),var(--brand2));display:grid;place-items:center;font-weight:800}
+.live{margin-left:auto;font-size:11px;font-weight:800;color:var(--bad);letter-spacing:.06em}
+.mock-b{display:flex;flex-direction:column;gap:8px;padding:12px 2px 2px}
+.b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.35;word-wrap:break-word;white-space:pre-wrap}
+.b.them{background:var(--them);color:var(--themInk);border-bottom-left-radius:6px;align-self:flex-start}
+.b.me{background:var(--me);color:var(--meInk);border-bottom-right-radius:6px;align-self:flex-end}
+.b.sys{align-self:center;background:transparent;color:var(--mute);font-size:13px;text-align:center;max-width:92%}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em}
+.field{margin-bottom:18px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;transition:.15s}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip.sm{min-height:38px;padding:0 13px;font-size:14px}
+.hint{color:var(--mute);font-size:13px;margin-top:6px}
+.txt{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:12px 14px;font-size:16px;outline:none}
+.txt:focus{border-color:var(--brand)}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute);margin-bottom:16px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin-bottom:18px;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--brand);flex:none;margin:0}
+.btn{width:100%;min-height:54px;border-radius:16px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.sec{background:var(--bg2);margin-top:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:not(:disabled):active{transform:scale(.98)}
+.rules{margin-top:22px}
+.rules ol{margin:0;padding-left:20px;line-height:1.7;color:var(--mute)}
+.foot{color:var(--mute);font-size:13px;text-align:center;margin-top:26px}
+
+/* chat screen */
+#chat{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg);height:100dvh}
+.c-top{display:flex;align-items:center;gap:10px;padding:calc(10px + var(--sat)) max(14px,var(--sar)) 10px max(14px,var(--sal));border-bottom:1px solid var(--line);background:var(--card)}
+.c-who{line-height:1.2;min-width:0}
+.c-who b{display:block;font-size:16px}
+.c-who small{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.c-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px max(14px,var(--sar)) 12px max(14px,var(--sal));display:flex;flex-direction:column;gap:8px}
+.c-inner{width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.c-actions{display:flex;gap:8px;padding:8px max(14px,var(--sar)) 0 max(14px,var(--sal));max-width:788px;width:100%;margin:0 auto}
+.act{flex:1;min-height:42px;border-radius:12px;font-weight:700;font-size:14px;background:var(--bg2)}
+.act.connect{background:linear-gradient(90deg,var(--brand),#ff7ac6);color:#fff}
+.act.connect.on{background:var(--ok)}
+.act.danger{flex:0 0 auto;padding:0 14px;color:var(--bad)}
+.c-input{display:flex;gap:8px;align-items:flex-end;padding:8px max(14px,var(--sar)) calc(10px + var(--sab)) max(14px,var(--sal));max-width:788px;width:100%;margin:0 auto}
+.c-input textarea{flex:1;resize:none;max-height:120px;min-height:46px;border-radius:23px;border:1.5px solid var(--line);background:var(--card);padding:12px 16px;font-size:16px;outline:none;line-height:1.3}
+.send{width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;font-size:20px;flex:none}
+.send:disabled{opacity:.35}
+.typing{align-self:flex-start;color:var(--mute);font-size:13px;padding:2px 6px}
+.social{align-self:center;background:var(--card);border:1.5px solid var(--ok);border-radius:16px;padding:12px 16px;text-align:center;font-size:15px}
+.social b{display:block;font-size:18px;margin-top:4px;word-break:break-all}
+
+/* searching */
+.searching{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.radar{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--brand) 0 18%,transparent 19%);position:relative}
+.radar::before,.radar::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--brand);animation:ping 2s infinite}
+.radar::after{animation-delay:1s}
+@keyframes ping{from{transform:scale(.3);opacity:1}to{transform:scale(1.15);opacity:0}}
+.searching p{color:var(--mute);margin:0;max-width:340px}
+
+/* dialog */
+dialog{border:0;border-radius:24px;padding:0;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,5,25,.5);backdrop-filter:blur(3px)}
+.dlg{padding:20px}
+.dlg h3{margin:0 0 6px}
+.dlg p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.reasons{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.reasons label{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--bg2);cursor:pointer}
+.reasons input{accent-color:var(--bad);width:20px;height:20px}
+.row{display:flex;gap:10px}
+.row .btn{min-height:48px;font-size:15px}
+.btn.red{background:var(--bad);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;max-width:90%;text-align:center}
+
+@media (max-width:400px){ header{gap:6px} .icon-btn,select.lang{width:36px;height:36px;padding:0;text-align:center;font-size:15px} select.lang{width:44px} #netTxt{display:none} .pill{padding:6px} .logo{font-size:21px} }
+/* ===== cute theme ===== */
+body{font-family:"Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+   radial-gradient(60% 40% at 0% 0%,#ffe0f0 0,transparent 70%),
+   radial-gradient(50% 35% at 100% 10%,#fff3b8 0,transparent 70%),
+   radial-gradient(55% 40% at 100% 90%,#d9efff 0,transparent 70%),
+   radial-gradient(50% 40% at 0% 100%,#eadcff 0,transparent 70%),var(--bg);background-attachment:fixed}
+[data-theme="dark"] body{background:
+   radial-gradient(60% 40% at 0% 0%,#4a1d3e 0,transparent 70%),
+   radial-gradient(50% 35% at 100% 10%,#3d3216 0,transparent 70%),
+   radial-gradient(55% 40% at 100% 90%,#16304a 0,transparent 70%),var(--bg);background-attachment:fixed}
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco span{position:absolute;font-size:var(--s,26px);opacity:.85;animation:float var(--d,9s) ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 4px 6px rgba(255,95,168,.18))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+.deco .fly{animation:flyx var(--d,16s) linear infinite}
+@keyframes flyx{0%{transform:translate(-10vw,0) rotate(10deg)}25%{transform:translate(25vw,-30px) rotate(-8deg)}50%{transform:translate(55vw,10px) rotate(12deg)}75%{transform:translate(85vw,-20px) rotate(-6deg)}100%{transform:translate(115vw,0) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.deco span{animation:none}}
+main,.banner,header{position:relative;z-index:1}
+header{z-index:20}
+.banner{background:linear-gradient(90deg,#ff7eb9,#ffb86b,#ffd84d,#7cc7ff,#b48cff);color:#3a1f3d;font-weight:600}
+.banner b{color:#3a1f3d;text-decoration:underline;text-decoration-color:#fff;text-underline-offset:3px}
+[data-theme="dark"] .banner b{color:#3a1f3d}
+.logo{font-weight:700;font-size:23px;color:var(--ink);white-space:nowrap}
+.logo span{color:var(--green)}
+.logo::after{content:"💚";font-size:13px;margin-left:3px;display:inline-block;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}}
+.icon-btn,select.lang{border-radius:16px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.pill{background:var(--card);border:2px solid var(--line)}
+h1{font-weight:700;letter-spacing:-.025em}
+h1 em{background:linear-gradient(90deg,#ff5fa8,#ffb86b 45%,#7cc7ff 75%,#b48cff);-webkit-background-clip:text;background-clip:text}
+.h1f{display:inline-block;font-size:.7em;animation:float 5s ease-in-out infinite}
+.mock,.card{border:2.5px solid var(--line);box-shadow:0 8px 0 var(--line),0 24px 40px -22px rgba(255,95,168,.45);position:relative}
+.mock{border-radius:32px}
+.mock::before{content:"🌼";position:absolute;top:-18px;left:-12px;font-size:34px;transform:rotate(-15deg)}
+.mock::after{content:"🐞";position:absolute;bottom:-14px;right:18px;font-size:28px;transform:rotate(18deg)}
+.card:first-child::before{content:"🦋";position:absolute;top:-20px;right:14px;font-size:32px;animation:float 6s ease-in-out infinite}
+.rules::before{content:"🐝";position:absolute;top:-18px;right:20px;font-size:28px;animation:float 5s ease-in-out infinite}
+.ava{background:linear-gradient(135deg,#ffd84d,#ff7eb9);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+.live{color:#ff5fa8}
+.b{border-radius:22px;font-size:16px}
+.b.me{background:var(--me);box-shadow:0 3px 0 rgba(180,140,255,.35)}
+.b.them{background:var(--them);box-shadow:0 3px 0 #ffe58a}
+[data-theme="dark"] .b.them{box-shadow:0 3px 0 #5a4520}
+.mock-b .b.them:nth-child(3){background:#dff1ff;box-shadow:0 3px 0 #b8e0ff}
+[data-theme="dark"] .mock-b .b.them:nth-child(3){background:#1b3550;color:#dff1ff;box-shadow:0 3px 0 #10253a}
+.card h2{font-weight:600;font-size:16px}
+.chip{border:2px solid var(--line);background:var(--card);font-weight:500;box-shadow:0 3px 0 var(--line);transition:transform .12s}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.seg .chip:nth-child(4n+1)[aria-pressed="true"]{background:#ff7eb9;border-color:#ff7eb9;box-shadow:0 3px 0 #e0569a}
+.seg .chip:nth-child(4n+2)[aria-pressed="true"]{background:#7cc7ff;border-color:#7cc7ff;box-shadow:0 3px 0 #4fa6e6}
+.seg .chip:nth-child(4n+3)[aria-pressed="true"]{background:#ffd84d;border-color:#ffd84d;color:#3a1f3d;box-shadow:0 3px 0 #e0b520}
+.seg .chip:nth-child(4n+4)[aria-pressed="true"]{background:#4fd18b;border-color:#4fd18b;box-shadow:0 3px 0 #2fae6b}
+.chip[aria-pressed="true"]::after{content:" 💚";font-size:12px}
+.txt{border:2px solid var(--line);background:var(--card);border-radius:18px}
+.txt:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,126,185,.18)}
+.note{background:#fff7d6;color:#7a5b1c;border:2px dashed #ffd84d}
+[data-theme="dark"] .note{background:#3b2d1a;color:#ffe9a8}
+.check input{accent-color:#ff5fa8}
+.btn{border-radius:22px}
+.btn.pri{background:linear-gradient(90deg,#ff5fa8,#ff9a7a,#ffc94d);color:#fff;text-shadow:0 1px 2px rgba(160,40,90,.35);box-shadow:0 5px 0 #d94b8c}
+.btn.pri:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 #d94b8c}
+.btn.sec{background:linear-gradient(90deg,#dff1ff,#efe4ff);color:#3a1f3d;box-shadow:0 4px 0 #c9d9ff}
+[data-theme="dark"] .btn.sec{background:linear-gradient(90deg,#1b3550,#3b2148);color:#ffeef8;box-shadow:0 4px 0 #120c1c}
+.btn:disabled{opacity:.45;box-shadow:none}
+.rules ol li::marker{content:"🌷 "}
+.rules ol{padding-left:28px}
+.foot::before{content:"🌸 🐞 💚 🌼 🦋\A";white-space:pre;font-size:20px;letter-spacing:4px}
+#chat{background:
+  radial-gradient(60% 30% at 0% 0%,#ffe0f0 0,transparent 70%),
+  radial-gradient(60% 30% at 100% 100%,#d9efff 0,transparent 70%),var(--bg)}
+[data-theme="dark"] #chat{background:radial-gradient(60% 30% at 0% 0%,#4a1d3e 0,transparent 70%),var(--bg)}
+.c-top{background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
+.act{border-radius:18px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:600}
+.act.connect{background:linear-gradient(90deg,#ff7eb9,#b48cff);border:0;box-shadow:0 3px 0 #c95c9c}
+.act.connect.on{background:linear-gradient(90deg,#4fd18b,#7cc7ff);box-shadow:0 3px 0 #2fae6b}
+.c-input textarea{border:2px solid var(--line);border-radius:26px}
+.c-input textarea:focus{border-color:var(--pink)}
+.send{background:linear-gradient(135deg,#ff7eb9,#ffc94d);box-shadow:0 3px 0 #d94b8c}
+.b.sys{color:var(--mute)}
+.social{border:2.5px solid var(--green);background:linear-gradient(135deg,#eafff3,#fff7d6);border-radius:22px;box-shadow:0 4px 0 #bdebd2}
+[data-theme="dark"] .social{background:linear-gradient(135deg,#173a2a,#3b2d1a);box-shadow:none}
+.social::before{content:"💚 💚 💚";display:block;font-size:18px;margin-bottom:4px}
+.radar{background:none;display:grid;place-items:center}
+.radar::before{border-color:#ff7eb9}.radar::after{border-color:#7cc7ff}
+.radar-h{font-size:48px;animation:beat 1.4s ease-in-out infinite}
+dialog{border-radius:30px;border:2.5px solid var(--line)}
+.reasons label{border-radius:16px}
+.toast{background:linear-gradient(90deg,#ff7eb9,#b48cff);color:#fff;border-radius:18px;font-weight:500}
+.typing::before{content:"🐝 "}
+
+/* ===== chunky buttons v3 ===== */
+:root{--edge:#3a1f3d;--sh:4px 5px 0 var(--edge)}
+[data-theme="dark"]{--edge:#0b0610}
+#gender{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#look{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chip{min-height:52px;border:2.5px solid var(--edge);border-radius:18px;background:var(--card);
+  box-shadow:var(--sh);font-weight:600;font-size:16px;transition:transform .08s,box-shadow .08s,background .15s;position:relative;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;user-select:none;-webkit-user-select:none}
+#gender .chip,#look .chip{min-height:64px;font-size:19px;font-weight:700;border-radius:20px}
+.chip:active,.chip.press{transform:translate(4px,5px);box-shadow:0 0 0 var(--edge)}
+.chip[aria-pressed="true"]::after{content:none}
+#gender .chip[data-v=girl][aria-pressed="true"],#look .chip[data-v=girl][aria-pressed="true"]{background:#ff8cc6;color:var(--edge);border-color:var(--edge);box-shadow:var(--sh)}
+#gender .chip[data-v=boy][aria-pressed="true"],#look .chip[data-v=boy][aria-pressed="true"]{background:#a9dcff;color:var(--edge);border-color:var(--edge);box-shadow:var(--sh)}
+#look .chip[data-v=any][aria-pressed="true"]{background:#c9b0ff;color:var(--edge);border-color:var(--edge);box-shadow:var(--sh)}
+#look .chip{font-size:17px;padding:0 6px;white-space:nowrap}
+.toast{bottom:calc(150px + var(--sab))}
+#ints .chip{min-height:46px;font-size:15px;padding:0 14px;border-radius:16px}
+#ints .chip[aria-pressed="true"]{background:#ffe066;color:var(--edge);border-color:var(--edge);box-shadow:var(--sh)}
+#ints .chip:nth-child(4n+2)[aria-pressed="true"]{background:#b8f0cf}
+#ints .chip:nth-child(4n+3)[aria-pressed="true"]{background:#ffc2e0}
+#ints .chip:nth-child(4n+4)[aria-pressed="true"]{background:#bfe4ff}
+#ints .chip.dim{opacity:.38;box-shadow:none;transform:translate(4px,5px)}
+#ints .chip .e{font-size:18px}
+#ints{gap:10px}
+.seg .chip[aria-pressed="true"]{box-shadow:var(--sh)}
+.txt{border:2.5px solid var(--edge);border-radius:18px;min-height:54px;box-shadow:inset 0 3px 0 rgba(58,31,61,.06)}
+.txt:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(255,126,185,.25)}
+.check input{appearance:none;-webkit-appearance:none;width:28px;height:28px;border:2.5px solid var(--edge);border-radius:9px;background:var(--card);box-shadow:2px 3px 0 var(--edge);display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:#4fd18b}
+.check input:checked::after{content:"✓";color:#fff;font-weight:800;font-size:18px;line-height:1}
+.btn{min-height:64px;border:2.5px solid var(--edge);border-radius:22px;box-shadow:5px 6px 0 var(--edge);font-size:19px;transition:transform .08s,box-shadow .08s;justify-content:space-between;padding:0 10px 0 22px}
+.btn .arr{width:46px;height:46px;border-radius:14px;border:2.5px solid var(--edge);background:#fff;color:var(--edge);display:grid;place-items:center;font-size:22px;flex:none;box-shadow:2px 3px 0 var(--edge)}
+.btn.pri{background:linear-gradient(90deg,#ff8cc6,#ffb37a,#ffe066);color:var(--edge);text-shadow:none;box-shadow:5px 6px 0 var(--edge)}
+.btn.sec{background:linear-gradient(90deg,#bfe4ff,#d9c8ff);color:var(--edge);box-shadow:5px 6px 0 var(--edge);margin-top:16px}
+[data-theme="dark"] .btn.sec{background:linear-gradient(90deg,#bfe4ff,#d9c8ff);color:#3a1f3d}
+.btn:not(:disabled):active,.btn:not(:disabled).press{transform:translate(5px,6px);box-shadow:0 0 0 var(--edge)}
+.btn.pri:not(:disabled):active{box-shadow:0 0 0 var(--edge)}
+.btn:disabled{opacity:.5;box-shadow:3px 3px 0 var(--edge);filter:saturate(.6)}
+.icon-btn,select.lang{border:2.5px solid var(--edge);box-shadow:2px 3px 0 var(--edge);transition:transform .08s,box-shadow .08s}
+.icon-btn:active{transform:translate(2px,3px);box-shadow:0 0 0 var(--edge)}
+.act{min-height:52px;border:2.5px solid var(--edge);box-shadow:3px 4px 0 var(--edge);border-radius:18px;font-size:16px;transition:transform .08s,box-shadow .08s}
+.act:active{transform:translate(3px,4px);box-shadow:0 0 0 var(--edge)}
+.act#skipBtn{background:#ffe066;color:var(--edge)}
+.act.danger{background:#ffc2cc;color:#c21f45;min-width:56px}
+.c-input textarea{border:2.5px solid var(--edge);min-height:52px}
+.send{width:52px;height:52px;border:2.5px solid var(--edge);box-shadow:3px 4px 0 var(--edge);background:#ff8cc6;color:var(--edge);font-weight:800;transition:transform .08s,box-shadow .08s}
+.send:not(:disabled):active{transform:translate(3px,4px);box-shadow:0 0 0 var(--edge)}
+.row .btn{min-height:52px;justify-content:center;padding:0 12px}
+.reasons label{border:2px solid var(--edge);box-shadow:2px 3px 0 var(--edge)}
+.mock,.card{border:2.5px solid var(--edge);box-shadow:6px 7px 0 var(--edge)}
+dialog{border:2.5px solid var(--edge);box-shadow:6px 7px 0 var(--edge)}
+.note{border:2.5px dashed var(--edge)}
+
+.act#qBtn{background:#b8f0cf;color:var(--edge)}
+.b.q{background:linear-gradient(135deg,#fff3b0,#ffd6ea);color:#3a1f3d;border:2.5px solid var(--edge);box-shadow:3px 4px 0 var(--edge);font-weight:600;max-width:86%}
+.b.q.me{align-self:flex-end;border-bottom-right-radius:6px}
+.b.q.them{align-self:flex-start;border-bottom-left-radius:6px}
+.b.q small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+.b.q.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <span style="top:12%;left:4%;--s:30px;--d:8s">🌸</span>
+  <span style="top:28%;right:5%;--s:26px;--d:10s;--dl:-2s">🌼</span>
+  <span style="top:55%;left:3%;--s:24px;--d:7s;--dl:-1s">💚</span>
+  <span style="top:72%;right:6%;--s:28px;--d:9s;--dl:-4s">🌷</span>
+  <span style="top:88%;left:12%;--s:22px;--d:8s;--dl:-3s">🐞</span>
+  <span style="top:44%;right:16%;--s:18px;--d:6s;--dl:-2s">💛</span>
+  <span style="top:6%;right:30%;--s:20px;--d:11s">💙</span>
+  <span style="top:64%;left:46%;--s:18px;--d:7s;--dl:-5s">💜</span>
+  <span class="fly" style="top:20%;left:0;--s:26px;--d:22s">🦋</span>
+  <span class="fly" style="top:80%;left:0;--s:22px;--d:28s;--dl:-12s">🐝</span>
+</div>
+<a class="banner" href="#" id="banner"><span data-i="banner"></span></a>
+<header>
+  <div class="logo">fremmed<span>.</span></div>
+  <span class="pill" id="netPill"><span class="dot off" id="netDot"></span><span id="netTxt">P2P</span></span>
+  <div class="sp"></div>
+  <select class="lang" id="lang" aria-label="Dil">
+    <option value="tr">TR</option><option value="en">EN</option><option value="da">DA</option>
+  </select>
+  <button class="icon-btn" id="soundBtn" aria-label="Ses">🔔</button>
+  <button class="icon-btn" id="themeBtn" aria-label="Tema">🌙</button>
+</header>
+
+<main id="home">
+  <div class="grid">
+    <section class="sticky">
+      <h1 data-ih="h1"></h1>
+      <p class="lead" data-i="lead"></p>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-h"><div class="ava">?</div><div><b data-i="stranger"></b><div class="hint" style="margin:0">??</div></div><span class="live">● LIVE</span></div>
+        <div class="mock-b">
+          <div class="b them">hey you 👋</div>
+          <div class="b me" data-i="m1"></div>
+          <div class="b them" data-i="m2"></div>
+          <div class="b me">tick tock ⏳</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="field">
+          <h2 data-i="iam"></h2>
+          <div class="seg" id="gender">
+            <button class="chip" data-v="girl" data-i="girl"></button>
+            <button class="chip" data-v="boy" data-i="boy"></button>
+          </div>
+        </div>
+        <div class="field">
+          <h2 data-i="want"></h2>
+          <div class="seg" id="look">
+            <button class="chip" data-v="girl" data-i="girl"></button>
+            <button class="chip" data-v="boy" data-i="boy"></button>
+            <button class="chip" data-v="any" data-i="any"></button>
+          </div>
+        </div>
+        <div class="field">
+          <h2><span data-i="interests"></span> <span class="hint" id="intCount">0/5</span></h2>
+          <div class="seg" id="ints"></div>
+        </div>
+        <div class="field">
+          <h2 data-i="bio"></h2>
+          <input class="txt" id="bio" maxlength="80" autocomplete="off">
+          <div class="hint"><span id="bioCount">0</span>/80</div>
+        </div>
+        <div class="note">🔒 <span data-i="privacy"></span></div>
+        <label class="check"><input type="checkbox" id="adult"><span data-i="adult"></span></label>
+        <button class="btn pri" id="goBtn" disabled><span data-i="go"></span><span class="arr">→</span></button>
+        <button class="btn sec" id="randBtn" disabled><span data-i="rand"></span><span class="arr">🎲</span></button>
+      </div>
+
+      <div class="card rules">
+        <h2 data-i="rulesT"></h2>
+        <ol><li data-i="r1"></li><li data-i="r2"></li><li data-i="r3"></li><li data-i="r4"></li><li data-i="r5"></li></ol>
+      </div>
+      <p class="foot" data-i="foot"></p>
+    </section>
+  </div>
+</main>
+
+<section id="chat" class="hidden" aria-live="polite">
+  <div class="c-top">
+    <button class="icon-btn" id="backBtn" aria-label="Geri">←</button>
+    <div class="ava">?</div>
+    <div class="c-who"><b id="whoName"></b><small id="whoSub"></small></div>
+    <span class="live" id="liveTag">● LIVE</span>
+  </div>
+
+  <div class="searching" id="searchView">
+    <div class="radar"><span class="radar-h">💚</span></div>
+    <h2 style="margin:0" data-i="searching"></h2>
+    <p data-i="searchHint"></p>
+    <button class="btn sec hidden" id="botBtn" style="max-width:320px" data-i="tryBot"></button>
+  </div>
+
+  <div class="c-body hidden" id="msgs"><div class="c-inner" id="msgInner"></div></div>
+  <div class="c-actions hidden" id="actions">
+    <button class="act" id="skipBtn" data-i="skip"></button>
+    <button class="act" id="qBtn" data-i="askQ"></button>
+    <button class="act danger" id="reportBtn" aria-label="Report">⚑</button>
+  </div>
+  <form class="c-input hidden" id="inputBar">
+    <textarea id="msgIn" rows="1" maxlength="500" enterkeyhint="send" autocomplete="off"></textarea>
+    <button class="send" id="sendBtn" type="submit" disabled aria-label="Gönder">↑</button>
+  </form>
+</section>
+
+<dialog id="reportDlg">
+  <form method="dialog" class="dlg">
+    <h3 data-i="repT"></h3>
+    <p data-i="repP"></p>
+    <div class="reasons">
+      <label><input type="radio" name="rr" value="harass" checked><span data-i="rep1"></span></label>
+      <label><input type="radio" name="rr" value="explicit"><span data-i="rep2"></span></label>
+      <label><input type="radio" name="rr" value="spam"><span data-i="rep3"></span></label>
+      <label><input type="radio" name="rr" value="minor"><span data-i="rep4"></span></label>
+      <label><input type="radio" name="rr" value="other"><span data-i="rep5"></span></label>
+    </div>
+    <div class="row">
+      <button class="btn sec" style="margin:0" value="cancel" data-i="cancel"></button>
+      <button class="btn red" value="ok" data-i="repBtn"></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+"use strict";
+/* ---------------- i18n ---------------- */
+const T={
+ tr:{banner:"✨ Projeyi beğendin mi? <b>GitHub'da yıldız ver →</b>",h1:"İsim yok. Fotoğraf yok. <em>Sadece vibe.</em> <span class='h1f'>🌸</span>",
+  lead:"Rastgele bir yabancıyla anonim yazış. İstersen adını sohbette söylersin, istemezsen gizli kalırsın.",
+  stranger:"Yabancı",m1:"selam! müzik mi film mi? 🎧",m2:"ikisi de. ama önce sen söyle 😄",
+  iam:"Ben bir…",girl:"Kız",boy:"Erkek",any:"Fark etmez ✨",want:"Kiminle konuşmak istersin?",
+  interests:"İlgi alanları",bio:"Kısa bio (isteğe bağlı)",socialLbl:"Sosyal hesabın (isteğe bağlı)",
+  socialHint:"Sadece ikiniz de Bağlan'a bastığınızda görünür.",
+  privacy:"Kimse kim olduğunu bilmez. Adını söylemek istersen sohbette kendin söyle.",
+  adult:"18 yaşından büyüğüm ve kurallara uyacağım.",go:"Eşleş",rand:"Sürpriz yap",
+  rulesT:"Kurallar",r1:"Nazik ol.",r2:"Sadece 18+.",r3:"Erken kişisel bilgi paylaşma.",r4:"Spam ve dolandırıcılık yok.",r5:"Rahatsız edeni bildir ve engelle.",
+  foot:"Nazik ol. Hazır hissetmeden kişisel bilgi paylaşma. Sadece 18+.",
+  searching:"Biri aranıyor…",searchHint:"Telefonun doğrudan karşı tarafa bağlanır (P2P). Mesajlar hiçbir sunucuda saklanmaz.",
+  tryBot:"Kimse yok mu? Demo botla dene 🤖",skip:"Geç ⏭",askQ:"🎲 Soru",qLbl:"Rastgele soru",connect:"Bağlan 🤝",connected:"Bağlandı ✓",
+  repT:"Bu kişiyi bildir?",repP:"Bildirdiğin kişi bu cihazda engellenir ve bir daha eşleşmezsiniz.",
+  rep1:"Taciz",rep2:"Müstehcen mesajlar",rep3:"Spam / dolandırıcılık",rep4:"18 yaşından küçük görünüyor",rep5:"Diğer",
+  cancel:"Vazgeç",repBtn:"Bildir & engelle",
+  joined:"Bir yabancıya bağlandın. Selam ver 👋",left:"Yabancı sohbetten ayrıldı.",
+  common:"Ortak",noCommon:"ortak ilgi yok",typing:"yazıyor…",
+  youConnect:"Bağlan'a bastın. Karşı taraf da basarsa hesaplar açılır.",theyConnect:"Yabancı Bağlan'a bastı! Sen de basarsan hesaplar açılır.",
+  revealed:"🎉 İkiniz de bağlandınız! Yabancının hesabı:",noSocial:"(hesap eklememiş)",
+  hidden:"🔒 gizli",hiddenNote:"Link/numara/hesap Bağlan'dan önce gizlenir.",
+  bot:"Demo bot 🤖",botNote:"Bu bir demo bot, gerçek kişi değil.",
+  blocked:"Engellendi. Yeni biri aranıyor…",net:"Bağlantı hatası, tekrar deneniyor…",placeholder:"Mesaj yaz…",
+  ints:["Müzik","Film","Spor","Oyun","Seyahat","Yemek","Kitap","Fitness","Mizah","Teknoloji","Sanat","Anime"]},
+ en:{banner:"✨ Like the project? <b>Star it on GitHub →</b>",h1:"No names. No photos. <em>Just vibes.</em> <span class='h1f'>🌸</span>",
+  lead:"Chat anonymously with a random stranger. Share your name in the chat if you want — or stay a mystery.",
+  stranger:"Stranger",m1:"hi! music or movies? 🎧",m2:"both. but you first 😄",
+  iam:"I am a…",girl:"Girl",boy:"Boy",any:"Anyone ✨",want:"Who would you like to talk to?",
+  interests:"Interests",bio:"Short bio (optional)",socialLbl:"Your social (optional)",
+  socialHint:"Only shown when you both tap Connect.",
+  privacy:"Nobody knows who you are. Want to share your name? Just say it in the chat.",
+  adult:"I'm 18+ and agree to the house rules.",go:"Find a match",rand:"Surprise me",
+  rulesT:"House rules",r1:"Be kind.",r2:"18+ only.",r3:"Don't share personal details early.",r4:"No spam or scams.",r5:"Report and block anyone who makes you uncomfortable.",
+  foot:"Be kind. Don't share personal info before you're comfortable. 18+ only.",
+  searching:"Looking for someone…",searchHint:"Your phone connects directly to the other person (P2P). Messages are never stored on a server.",
+  tryBot:"Nobody here? Try the demo bot 🤖",skip:"Skip ⏭",askQ:"🎲 Question",qLbl:"Random question",connect:"Connect 🤝",connected:"Connected ✓",
+  repT:"Report this stranger?",repP:"They'll be blocked on this device and you won't be matched again.",
+  rep1:"Harassment",rep2:"Explicit messages",rep3:"Spam or scam",rep4:"Seems under 18",rep5:"Other",
+  cancel:"Cancel",repBtn:"Report & block",
+  joined:"You're chatting with a stranger. Say hi 👋",left:"The stranger left the chat.",
+  common:"Shared",noCommon:"no shared interests",typing:"typing…",
+  youConnect:"You tapped Connect. If they do too, socials are revealed.",theyConnect:"The stranger tapped Connect! Tap it too to reveal socials.",
+  revealed:"🎉 You both connected! Their social:",noSocial:"(none added)",
+  hidden:"🔒 hidden",hiddenNote:"Links/numbers/handles are hidden before Connect.",
+  bot:"Demo bot 🤖",botNote:"This is a demo bot, not a real person.",
+  blocked:"Blocked. Finding someone new…",net:"Connection problem, retrying…",placeholder:"Type a message…",
+  ints:["Music","Movies","Sports","Gaming","Travel","Food","Books","Fitness","Memes","Tech","Art","Anime"]},
+ da:{banner:"✨ Kan du lide projektet? <b>Giv en stjerne på GitHub →</b>",h1:"Ingen navne. Ingen billeder. <em>Kun vibes.</em> <span class='h1f'>🌸</span>",
+  lead:"Chat anonymt med en tilfældig fremmed. Sig dit navn i chatten, hvis du har lyst.",
+  stranger:"Fremmed",m1:"hej! musik eller film? 🎧",m2:"begge dele. men du først 😄",
+  iam:"Jeg er…",girl:"Pige",boy:"Dreng",any:"Ligegyldigt ✨",want:"Hvem vil du tale med?",
+  interests:"Interesser",bio:"Kort bio (valgfri)",socialLbl:"Din profil (valgfri)",
+  socialHint:"Vises kun når I begge trykker Forbind.",
+  privacy:"Ingen ved, hvem du er. Vil du dele dit navn, så skriv det i chatten.",
+  adult:"Jeg er 18+ og accepterer reglerne.",go:"Find et match",rand:"Overrask mig",
+  rulesT:"Regler",r1:"Vær venlig.",r2:"Kun 18+.",r3:"Del ikke personlige oplysninger for tidligt.",r4:"Ingen spam eller svindel.",r5:"Rapportér og blokér, hvis nogen generer dig.",
+  foot:"Vær venlig. Del ikke personlige oplysninger før du er klar. Kun 18+.",
+  searching:"Leder efter nogen…",searchHint:"Din telefon forbinder direkte til den anden (P2P). Beskeder gemmes aldrig på en server.",
+  tryBot:"Ingen her? Prøv demo-botten 🤖",skip:"Næste ⏭",askQ:"🎲 Spørgsmål",qLbl:"Tilfældigt spørgsmål",connect:"Forbind 🤝",connected:"Forbundet ✓",
+  repT:"Rapportér denne person?",repP:"Personen blokeres på denne enhed, og I matches ikke igen.",
+  rep1:"Chikane",rep2:"Eksplicitte beskeder",rep3:"Spam eller svindel",rep4:"Virker under 18",rep5:"Andet",
+  cancel:"Annullér",repBtn:"Rapportér & blokér",
+  joined:"Du chatter med en fremmed. Sig hej 👋",left:"Den fremmede forlod chatten.",
+  common:"Fælles",noCommon:"ingen fælles interesser",typing:"skriver…",
+  youConnect:"Du trykkede Forbind. Gør de det også, vises profilerne.",theyConnect:"Den fremmede trykkede Forbind! Tryk også for at se profiler.",
+  revealed:"🎉 I er forbundet! Deres profil:",noSocial:"(ingen tilføjet)",
+  hidden:"🔒 skjult",hiddenNote:"Links/numre/profiler skjules før Forbind.",
+  bot:"Demo-bot 🤖",botNote:"Dette er en demo-bot, ikke en rigtig person.",
+  blocked:"Blokeret. Finder en ny…",net:"Forbindelsesfejl, prøver igen…",placeholder:"Skriv en besked…",
+  ints:["Musik","Film","Sport","Gaming","Rejser","Mad","Bøger","Fitness","Memes","Tech","Kunst","Anime"]}
+};
+const QS={"tr": ["Hayatında yediğin en iyi yemek neydi?", "Şu an bir yere ışınlanabilsen nereye giderdin?", "En son hangi şarkıyı tekrar tekrar dinledin?", "Çocukken ne olmak istiyordun?", "Sabah insanı mısın, gece kuşu mu?", "Bir süper gücün olsa ne olurdu?", "Hiç unutamadığın bir seyahat anın var mı?", "En sevdiğin film hangisi, neden?", "Bir günlüğüne başka biri olabilsen kim olurdun?", "Seni en çok ne güldürür?", "Kahve mi çay mı?", "Hayalindeki tatil nasıl olurdu?", "Son zamanlarda öğrendiğin ilginç bir şey ne?", "Bir ıssız adaya 3 şey götürsen ne olurdu?", "Kedi mi köpek mi?", "Yaptığın en çılgın şey ne?", "Hangi diziyi baştan izlemek isterdin?", "Mükemmel bir pazar günü nasıl geçer?", "Hangi yeteneği bir gecede öğrenmek isterdin?", "En sevdiğin mevsim hangisi?", "Geçmişe mi giderdin geleceğe mi?", "En son ne zaman çok heyecanlandın?", "Pizza'ya ananas: evet mi hayır mı? 🍍", "Telefonundaki en son fotoğraf neyin?", "Bu hafta seni mutlu eden küçük bir şey ne oldu?", "Bir şarkıyla kendini anlatsan hangisi olurdu?", "Deniz mi dağ mı?", "Hayatta seni en çok ne motive ediyor?", "En garip yeteneğin ne?", "Hiç tanımadığın birine vereceğin en iyi tavsiye ne?"], "en": ["What's the best meal you've ever had?", "If you could teleport anywhere right now, where?", "What song have you had on repeat lately?", "What did you want to be as a kid?", "Morning person or night owl?", "If you had one superpower, what would it be?", "A travel moment you'll never forget?", "Favourite movie, and why?", "If you could be someone else for a day, who?", "What makes you laugh the most?", "Coffee or tea?", "Describe your dream holiday.", "Something interesting you learned recently?", "3 things you'd take to a desert island?", "Cats or dogs?", "Craziest thing you've ever done?", "Which show would you rewatch from the start?", "What does a perfect Sunday look like?", "Which skill would you love to learn overnight?", "Favourite season?", "Travel to the past or the future?", "When were you last really excited?", "Pineapple on pizza: yes or no? 🍍", "What's the last photo on your phone?", "A small thing that made you happy this week?", "If one song described you, which one?", "Beach or mountains?", "What motivates you most in life?", "What's your weirdest talent?", "Best advice you'd give a total stranger?"], "da": ["Hvad er det bedste måltid, du nogensinde har fået?", "Hvis du kunne teleportere dig et sted hen nu, hvorhen?", "Hvilken sang har du hørt på repeat for nylig?", "Hvad ville du være, da du var barn?", "Morgenmenneske eller natteravn?", "Hvis du havde én superkraft, hvilken?", "Et rejseøjeblik, du aldrig glemmer?", "Yndlingsfilm, og hvorfor?", "Hvem ville du være for en dag?", "Hvad får dig mest til at grine?", "Kaffe eller te?", "Beskriv din drømmeferie.", "Noget interessant, du har lært for nylig?", "3 ting du ville tage med på en øde ø?", "Katte eller hunde?", "Det vildeste du har gjort?", "Hvilken serie ville du se forfra?", "Hvordan ser en perfekt søndag ud?", "Hvilken evne ville du lære på en nat?", "Yndlingsårstid?", "Rejse til fortiden eller fremtiden?", "Hvornår var du sidst rigtig spændt?", "Ananas på pizza: ja eller nej? 🍍", "Hvad er det sidste billede på din telefon?", "En lille ting, der gjorde dig glad i denne uge?", "Hvis én sang beskrev dig, hvilken?", "Strand eller bjerge?", "Hvad motiverer dig mest i livet?", "Hvad er dit mærkeligste talent?", "Det bedste råd til en helt fremmed?"]};
+const INT_EMO=["🎵","🎬","⚽","🎮","✈️","🍜","📚","💪","😂","💻","🎨","🌸"];
+const INT_KEYS=["music","movies","sports","gaming","travel","food","books","fitness","memes","tech","art","anime"];
+
+/* ---------------- state ---------------- */
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem("fm_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem("fm_"+k,JSON.stringify(v))}catch(e){}}};
+const S={lang:store.get("lang",(navigator.language||"tr").slice(0,2)),theme:store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),
+  sound:store.get("sound",true),gender:store.get("gender",null),look:store.get("look",null),ints:store.get("ints",[]),
+  bio:store.get("bio",""),social:store.get("social",""),blocked:new Set(store.get("blocked",[])),
+  surprise:false,peer:null,lobby:null,lobbyTaken:false,conn:null,partner:null,state:"idle",
+  iConn:false,theyConn:false,revealed:false,skipIds:new Set(),bot:false,timers:[]};
+if(!T[S.lang])S.lang="tr";
+const t=k=>T[S.lang][k]??T.en[k]??k;
+
+/* ---------------- UI basics ---------------- */
+function applyLang(){
+  document.documentElement.lang=S.lang;$("#lang").value=S.lang;
+  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(k==="banner")e.innerHTML=t(k);else e.textContent=t(k)});
+  document.querySelectorAll("[data-ih]").forEach(e=>e.innerHTML=t(e.dataset.ih));
+  $("#msgIn").placeholder=t("placeholder");
+  const box=$("#ints");box.innerHTML="";
+  INT_KEYS.forEach((k,i)=>{const b=document.createElement("button");b.className="chip sm";b.dataset.v=k;b.innerHTML='<span class="e">'+INT_EMO[i]+'</span>';b.append(t("ints")[i]);
+    b.setAttribute("aria-pressed",S.ints.includes(k));if(S.ints.length>=5&&!S.ints.includes(k))b.classList.add("dim");b.onclick=()=>toggleInt(k);box.appendChild(b)});
+  $("#intCount").textContent=S.ints.length+"/5";
+  if(S.state==="chat")updateWho();
+  updateConnectBtn();
+}
+function applyTheme(){document.documentElement.dataset.theme=S.theme;$("#themeBtn").textContent=S.theme==="dark"?"☀️":"🌙"}
+function applySound(){$("#soundBtn").textContent=S.sound?"🔔":"🔕"}
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function seg(id,key){const el=$(id);const sync=()=>el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.v===S[key]));
+  el.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;S[key]=c.dataset.v;store.set(key,S[key]);sync();validate()});sync()}
+function toggleInt(k){const i=S.ints.indexOf(k);if(i>=0)S.ints.splice(i,1);else if(S.ints.length<5)S.ints.push(k);else{toast("max 5");return}
+  store.set("ints",S.ints);applyLang()}
+function validate(){const ok=$("#adult").checked&&S.gender&&S.look;$("#goBtn").disabled=!ok;$("#randBtn").disabled=!($("#adult").checked&&S.gender)}
+let actx;function beep(f=660){if(!S.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();
+  o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.12,actx.currentTime+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.18);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.2)}catch(e){}
+  if(navigator.vibrate&&document.hidden)navigator.vibrate(30)}
+function net(on,txt){$("#netDot").classList.toggle("off",!on);$("#netTxt").textContent=txt||"P2P"}
+
+/* ---------------- masking ---------------- */
+const MASK=/(https?:\/\/\S+|www\.\S+|\b[\w.-]+\.(com|net|org|dk|tr|io|me|co|app|gg)\b\S*|@[\w.]{2,}|\+?\d[\d\s().-]{6,}\d|\b(insta(gram)?|snap(chat)?|telegram|whatsapp|discord|tiktok|ig|sc)\s*[:=]?\s*[\w.@-]{3,})/gi;
+const mask=x=>x;
+
+/* ---------------- chat view ---------------- */
+function show(view){ // home | search | chat
+  $("#home").classList.toggle("hidden",view!=="home");$("#banner").classList.toggle("hidden",view!=="home");
+  document.querySelector("header").classList.toggle("hidden",view!=="home");
+  $("#chat").classList.toggle("hidden",view==="home");
+  $("#searchView").classList.toggle("hidden",view!=="search");
+  ["#msgs","#actions","#inputBar"].forEach(s=>$(s).classList.toggle("hidden",view!=="chat"));
+  $("#liveTag").style.visibility=view==="chat"?"visible":"hidden";
+  if(view==="search"){$("#whoName").textContent="fremmed.";$("#whoSub").textContent=t("searching")}
+}
+function addMsg(cls,text){const d=document.createElement("div");d.className="b "+cls;d.textContent=text;$("#msgInner").appendChild(d);scrollDown();return d}
+function addSocial(s){const d=document.createElement("div");d.className="social";d.textContent=t("revealed");const b=document.createElement("b");
+  b.textContent=s||t("noSocial");d.appendChild(b);$("#msgInner").appendChild(d);scrollDown()}
+function scrollDown(){const m=$("#msgs");requestAnimationFrame(()=>m.scrollTop=m.scrollHeight)}
+let typingEl=null,typingT;
+function showTyping(){if(!typingEl){typingEl=document.createElement("div");typingEl.className="typing";typingEl.textContent=t("typing");$("#msgInner").appendChild(typingEl);scrollDown()}
+  clearTimeout(typingT);typingT=setTimeout(hideTyping,2500)}
+function hideTyping(){typingEl?.remove();typingEl=null}
+function updateWho(){const p=S.partner||{};const g=p.gender?t(p.gender):"??";
+  const common=(p.ints||[]).filter(k=>S.ints.includes(k)).map(k=>t("ints")[INT_KEYS.indexOf(k)]);
+  $("#whoName").textContent=S.bot?t("bot"):t("stranger")+", "+g;
+  $("#whoSub").textContent=(common.length?t("common")+": "+common.join(", "):t("noCommon"))+(p.bio?" · “"+p.bio+"”":"")}
+function updateConnectBtn(){const b=$("#connectBtn");if(!b)return;b.classList.toggle("on",S.iConn);b.textContent=S.revealed?t("connected"):S.iConn?"✓ "+t("connect"):t("connect")}
+
+/* ---------------- P2P matchmaking (PeerJS, no own server) ---------------- */
+const NS="fremmed-chat-sb-v1-",SLOTS=6;
+const myProfile=()=>({gender:S.gender,look:S.surprise?"any":S.look,ints:S.ints,bio:S.bio.slice(0,80)});
+function compatible(a,b){return (a.look==="any"||a.look===b.gender)&&(b.look==="any"||b.look===a.gender)}
+function later(fn,ms){const id=setTimeout(fn,ms);S.timers.push(id);return id}
+function clearTimers(){S.timers.forEach(clearTimeout);S.timers=[]}
+
+function makePeer(){return new Promise(res=>{
+  if(typeof Peer==="undefined"){res(null);return}
+  const p=new Peer();let done=false;
+  p.on("open",()=>{done=true;net(true);res(p)});
+  p.on("connection",c=>onIncoming(c));
+  p.on("error",e=>{if(e.type==="peer-unavailable"){S.pendingJoin?.(false);S.pendingJoin=null;return}
+    if(!done){done=true;res(null)} else if(["network","server-error","socket-error","socket-closed"].includes(e.type)){net(false,"offline")}});
+  p.on("disconnected",()=>{net(false,"…");try{p.reconnect()}catch(e){}});
+  setTimeout(()=>{if(!done){done=true;res(null)}},10000);
+})}
+function destroyLobby(){try{S.lobby?.destroy()}catch(e){}S.lobby=null;S.lobbyTaken=false}
+
+function tryHost(k){return new Promise(res=>{
+  const lp=new Peer(NS+"lobby-"+k);let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+  lp.on("open",()=>{S.lobby=lp;S.lobbyTaken=false;fin("host")});
+  lp.on("connection",c=>{
+    const busy=S.state!=="searching"||S.lobbyTaken;if(!busy)S.lobbyTaken=true;
+    c.on("open",()=>{c.send(busy?{t:"busy"}:{t:"go",id:S.peer.id});setTimeout(()=>{try{c.close()}catch(e){}},600)});
+    if(!busy)later(()=>{if(S.state==="searching"&&!S.conn){S.lobbyTaken=false}},8000); // free slot if client never came
+  });
+  lp.on("error",e=>{if(e.type==="unavailable-id"){try{lp.destroy()}catch(_){}fin("taken")}else if(!done){try{lp.destroy()}catch(_){}fin("fail")}});
+  setTimeout(()=>{if(!done){try{lp.destroy()}catch(_){}fin("fail")}},8000);
+})}
+function tryJoin(k){return new Promise(res=>{
+  let done=false;const fin=v=>{if(!done){done=true;S.pendingJoin=null;res(v)}};S.pendingJoin=fin;
+  const c=S.peer.connect(NS+"lobby-"+k,{reliable:true});
+  c.on("data",d=>{try{c.close()}catch(e){}
+    if(d?.t!=="go"||!d.id||d.id===S.peer.id||S.blocked.has(d.id)||S.skipIds.has(d.id)){fin(false);return}
+    attach(S.peer.connect(d.id,{reliable:true}));fin(true)});
+  setTimeout(()=>{try{c.close()}catch(e){}fin(false)},6000);
+})}
+function onIncoming(c){
+  if(S.state!=="searching"||S.conn||S.blocked.has(c.peer)||S.skipIds.has(c.peer)){c.on("open",()=>{c.send({t:"bye"});setTimeout(()=>c.close(),300)});return}
+  attach(c);
+}
+async function search(){
+  if(S.state!=="searching")return;
+  if(!S.peer||S.peer.destroyed||S.peer.disconnected){S.peer=await makePeer();
+    if(!S.peer){net(false,"offline");toast(t("net"));later(search,4000);return}}
+  for(let k=0;k<SLOTS&&S.state==="searching"&&!S.conn;k++){
+    if(S.lobby)return; // already hosting a slot, wait for a client
+    const r=await tryHost(k);
+    if(S.state!=="searching"||S.conn){if(r==="host")destroyLobby();return}
+    if(r==="host")return;              // waiting in lobby-k
+    if(r==="taken"){if(await tryJoin(k))return}
+  }
+  if(S.state==="searching"&&!S.conn&&!S.lobby)later(search,2500);
+}
+function attach(c){
+  S.conn=c;
+  const hello=()=>c.send({t:"hi",p:myProfile()});
+  if(c.open)hello();else c.on("open",hello);
+  later(()=>{if(S.conn===c&&S.state==="searching"){try{c.close()}catch(e){}S.conn=null;search()}},10000);
+  c.on("data",d=>onData(c,d));
+  c.on("close",()=>{if(S.conn!==c)return;S.conn=null;
+    if(S.state==="chat"){hideTyping();addMsg("sys",t("left"));setInputEnabled(false);beep(330)}
+    else if(S.state==="searching"){S.lobbyTaken=false;search()}});
+  c.on("error",()=>{});
+}
+function onData(c,d){
+  if(!d||S.conn!==c)return;
+  switch(d.t){
+    case "hi":{
+      const p=d.p||{};
+      if(!["girl","boy"].includes(p.gender)||!compatible(myProfile(),p)){S.skipIds.add(c.peer);c.send({t:"bye"});S.conn=null;S.lobbyTaken=false;setTimeout(()=>{try{c.close()}catch(e){}search()},300);return}
+      S.partner={gender:p.gender,ints:(p.ints||[]).filter(k=>INT_KEYS.includes(k)).slice(0,5),bio:String(p.bio||"").slice(0,80),id:c.peer};
+      destroyLobby();startChat();break}
+    case "msg":hideTyping();addMsg("them",mask(String(d.x||"").slice(0,500)));beep();break;
+    case "q":hideTyping();addQ("them",String(d.x||"").slice(0,200));beep(880);break;
+    case "typing":if(S.state==="chat")showTyping();break;
+    case "connect":S.theyConn=true;if(!S.iConn)addMsg("sys",t("theyConnect"));beep(880);tryReveal();break;
+    case "social":S.revealed=true;addSocial(String(d.s||"").slice(0,60));updateConnectBtn();beep(990);break;
+    case "bye":try{c.close()}catch(e){}break;
+  }
+}
+function tryReveal(){if(S.iConn&&S.theyConn&&!S.sentSocial){S.sentSocial=true;if(S.bot){S.revealed=true;addSocial("");updateConnectBtn()}else S.conn?.send({t:"social",s:S.social})}}
+
+/* ---------------- flow ---------------- */
+function resetChat(){clearTimers();S.usedQ&&S.usedQ.clear();hideTyping();$("#msgInner").innerHTML="";S.partner=null;S.iConn=S.theyConn=S.revealed=S.sentSocial=false;S.bot=false;updateConnectBtn();setInputEnabled(true)}
+function startSearch(){
+  resetChat();S.state="searching";show("search");$("#botBtn").classList.add("hidden");
+  later(()=>{if(S.state==="searching")$("#botBtn").classList.remove("hidden")},20000);
+  search();
+}
+function startChat(){clearTimers();S.state="chat";show("chat");updateWho();addMsg("sys",t("joined"));if(S.bot)addMsg("sys",t("botNote"));beep(760);setTimeout(()=>$("#msgIn").focus(),50)}
+function leaveConn(){if(S.conn){try{S.conn.send({t:"bye"})}catch(e){}const c=S.conn;S.conn=null;setTimeout(()=>{try{c.close()}catch(e){}},200)}}
+function skip(){if(S.partner?.id)S.skipIds.add(S.partner.id);leaveConn();startSearch()}
+function goHome(){leaveConn();destroyLobby();resetChat();S.state="idle";show("home")}
+function setInputEnabled(on){$("#msgIn").disabled=!on;$("#qBtn").disabled=!on;$("#sendBtn").disabled=!on||!$("#msgIn").value.trim()}
+
+/* demo bot (clearly labelled, only when nobody is online) */
+const BOT={tr:["selam 👋 nasılsın?","güzel! en son ne dinledin?","haha iyi seçim 😄","bugün ne yaptın?","Kopenhag mı İstanbul mu? 😏","bu arada ben sadece demo botum, gerçek kişiler gelince onlarla eşleşirsin 🤖"],
+ en:["hey 👋 how's it going?","nice! what did you listen to last?","haha good taste 😄","what did you do today?","beach or mountains? 😏","btw I'm just the demo bot — you'll match real people when they're online 🤖"],
+ da:["hej 👋 hvordan går det?","fedt! hvad hørte du sidst?","haha god smag 😄","hvad har du lavet i dag?","strand eller bjerge? 😏","btw jeg er bare demo-botten — du matcher rigtige mennesker, når de er online 🤖"]};
+function startBot(){destroyLobby();S.conn=null;S.bot=true;S.partner={gender:S.look==="boy"?"boy":"girl",ints:S.ints.slice(0,2),bio:"",id:"bot"};S.botI=0;startChat()}
+function botReply(){const L=BOT[S.lang];if(S.botI>=L.length)return;const x=L[S.botI++];
+  later(showTyping,500);later(()=>{hideTyping();addMsg("them",x);beep()},1300+Math.random()*900);}
+
+function addQ(who,text){const d=document.createElement("div");d.className="b q pop "+who;const sm=document.createElement("small");sm.textContent="🎲 "+t("qLbl");
+  d.appendChild(sm);d.append(text);$("#msgInner").appendChild(d);scrollDown()}
+S.usedQ=new Set();
+function pickQ(){const L=QS[S.lang]||QS.en;let left=L.map((_,i)=>i).filter(i=>!S.usedQ.has(i));if(!left.length){S.usedQ.clear();left=L.map((_,i)=>i)}
+  const i=left[Math.floor(Math.random()*left.length)];S.usedQ.add(i);return L[i]}
+function sendQ(){if(S.state!=="chat"||$("#msgIn").disabled)return;const q=pickQ();addQ("me",q);
+  if(S.bot){later(showTyping,600);later(()=>{hideTyping();addMsg("them",["haha güzel soru 😄","hmm düşünmem lazım 🤔","sen önce cevapla 😏"][Math.floor(Math.random()*3)]);beep()},1600)}
+  else S.conn?.send({t:"q",x:q})}
+function send(){const v=$("#msgIn").value.trim();if(!v||S.state!=="chat")return;
+  const x=mask(v);if(x!==v)toast(t("hiddenNote"));
+  addMsg("me",x);$("#msgIn").value="";autoGrow();$("#sendBtn").disabled=true;
+  if(S.bot)botReply();else S.conn?.send({t:"msg",x})}
+let lastTyping=0;
+function autoGrow(){const e=$("#msgIn");e.style.height="auto";e.style.height=Math.min(e.scrollHeight,120)+"px"}
+
+/* ---------------- events ---------------- */
+seg("#gender","gender");seg("#look","look");
+$("#adult").onchange=validate;
+$("#bio").value=S.bio;$("#bioCount").textContent=S.bio.length;
+$("#bio").oninput=e=>{S.bio=e.target.value;store.set("bio",S.bio);$("#bioCount").textContent=S.bio.length};
+$("#lang").onchange=e=>{S.lang=e.target.value;store.set("lang",S.lang);applyLang()};
+$("#themeBtn").onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";store.set("theme",S.theme);applyTheme()};
+$("#soundBtn").onclick=()=>{S.sound=!S.sound;store.set("sound",S.sound);applySound();beep()};
+$("#goBtn").onclick=()=>{S.surprise=false;startSearch()};
+$("#randBtn").onclick=()=>{S.surprise=true;startSearch()};
+$("#botBtn").onclick=startBot;
+$("#backBtn").onclick=goHome;
+$("#skipBtn").onclick=skip;
+$("#qBtn").onclick=sendQ;
+$("#reportBtn").onclick=()=>$("#reportDlg").showModal();
+$("#reportDlg").addEventListener("close",()=>{if($("#reportDlg").returnValue!=="ok")return;
+  if(S.partner?.id&&S.partner.id!=="bot"){S.blocked.add(S.partner.id);store.set("blocked",[...S.blocked].slice(-200))}
+  toast(t("blocked"));leaveConn();startSearch()});
+$("#inputBar").onsubmit=e=>{e.preventDefault();send()};
+$("#msgIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(hover:hover)").matches){e.preventDefault();send()}});
+$("#msgIn").addEventListener("input",()=>{autoGrow();$("#sendBtn").disabled=!$("#msgIn").value.trim();
+  const n=Date.now();if(!S.bot&&S.conn&&n-lastTyping>1500){lastTyping=n;S.conn.send({t:"typing"})}});
+$("#banner").onclick=e=>{e.preventDefault();window.open("https://github.com/","_blank")};
+// keep chat above the iOS keyboard
+if(window.visualViewport){const vv=window.visualViewport;const fit=()=>{$("#chat").style.height=vv.height+"px";scrollDown()};vv.addEventListener("resize",fit)}
+window.addEventListener("beforeunload",()=>{leaveConn();destroyLobby()});
+if(typeof Peer==="undefined")net(false,"offline");
+
+document.addEventListener("pointerdown",e=>{if(e.target.closest(".chip,.btn:not(:disabled),.act,.send:not(:disabled),.icon-btn")&&navigator.vibrate)navigator.vibrate(8)},{passive:true});
+applyTheme();applySound();applyLang();validate();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
