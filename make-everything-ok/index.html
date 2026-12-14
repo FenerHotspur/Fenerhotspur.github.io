@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make Everything OK</title>
+<meta name="claude:search" content="A calm one-button novelty page: press the big coral button and it turns sage green with a check mark, a soft chime and falling leaves, telling you everything is OK now. Switch between Danish, English and Turkish. Warm Scandinavian look with a counter of how many times everything was made OK.">
+<style>:root[data-theme=dark]{--bg:#1c1b19;--ink:#f1ece2;--soft:#a9a194;--line:#3a3833}:root[data-theme=dark] body.ok{background:#1d231c}:root[data-theme=dark] .langs{background:#0003}</style>
+<meta name="description" content="Tryk på knappen. Alt er OK. · Press the button. Everything is OK. · Butona bas. Her şey yolunda.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23e9785a'/><path d='M30 52l13 13 27-29' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4efe6; --ink:#2b2a28; --soft:#8a8378; --coral:#e9785a; --coral-d:#cf5f43;
+    --sage:#9db39a; --line:#e2dacb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Jost',system-ui,sans-serif; font-weight:300;
+    display:flex; flex-direction:column; min-height:100dvh; overflow-x:hidden;
+    transition:background 1.2s ease;
+  }
+  body.ok{ background:#eef2ea; }
+  header{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px clamp(18px,5vw,48px);
+  }
+  .brand{font-family:'Fraunces',serif; font-style:italic; font-size:15px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft)}
+  .langs{display:flex; gap:4px; background:#fff8; border:1px solid var(--line); border-radius:99px; padding:4px}
+  .langs button{
+    font:500 12px 'Jost',sans-serif; letter-spacing:.12em; color:var(--soft);
+    background:none; border:0; border-radius:99px; padding:7px 12px; cursor:pointer;
+  }
+  .langs button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+  main{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:10px 20px 40px; gap:clamp(26px,5vh,46px)}
+  h1{font-family:'Fraunces',serif; font-weight:400; font-size:clamp(34px,7vw,64px); line-height:1.05; letter-spacing:-.01em; max-width:14ch}
+  h1 em{font-style:italic; color:var(--coral)}
+  .sub{font-size:clamp(15px,2.2vw,18px); color:var(--soft); max-width:34ch; min-height:2.8em; line-height:1.45}
+
+  .stage{position:relative; width:clamp(190px,46vw,260px); aspect-ratio:1; display:grid; place-items:center}
+  .halo{position:absolute; inset:0; border-radius:50%; border:1.5px solid var(--coral); opacity:.0; animation:breathe 4s ease-in-out infinite}
+  .halo.b{animation-delay:2s}
+  @keyframes breathe{0%{transform:scale(.82);opacity:.45}100%{transform:scale(1.35);opacity:0}}
+  .btn{
+    position:relative; width:82%; aspect-ratio:1; border-radius:50%; border:0; cursor:pointer;
+    background:radial-gradient(circle at 35% 30%, #f39a80, var(--coral) 55%, var(--coral-d));
+    box-shadow:0 18px 40px -12px #cf5f4388, inset 0 -8px 18px #0000001f, inset 0 6px 14px #ffffff55;
+    color:#fff; font:500 clamp(15px,3.2vw,19px)/1.15 'Jost',sans-serif; letter-spacing:.14em; text-transform:uppercase;
+    transition:transform .15s ease, box-shadow .15s ease, background .8s ease;
+    -webkit-tap-highlight-color:transparent; padding:0 14%;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active,.btn.pressed{transform:translateY(3px) scale(.97); box-shadow:0 8px 18px -8px #cf5f4388, inset 0 4px 14px #0000002a}
+  body.ok .btn{background:radial-gradient(circle at 35% 30%, #bcd0b8, var(--sage) 55%, #7f9a7c); box-shadow:0 18px 40px -12px #7f9a7c88, inset 0 -8px 18px #0000001f, inset 0 6px 14px #ffffff55}
+  body.ok .halo{border-color:var(--sage)}
+  .check{position:absolute; width:34%; opacity:0; transform:scale(.6); transition:.5s cubic-bezier(.2,1.4,.4,1); pointer-events:none}
+  body.ok .check{opacity:1; transform:scale(1)}
+  body.ok .btn span{opacity:0}
+  .btn span{transition:opacity .3s}
+  .check path{stroke-dasharray:60; stroke-dashoffset:60}
+  body.ok .check path{animation:draw .6s .15s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  .ripple{position:absolute; border-radius:50%; background:#ffffff66; pointer-events:none; transform:translate(-50%,-50%) scale(0); animation:rip .7s ease-out forwards}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(4); opacity:0}}
+
+  .count{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--soft)}
+  .count b{font-weight:500; color:var(--ink)}
+  .again{background:none; border:0; border-bottom:1px solid var(--soft); color:var(--soft); font:400 14px 'Jost',sans-serif; cursor:pointer; padding:2px 0; opacity:0; pointer-events:none; transition:opacity .6s}
+  body.ok .again{opacity:1; pointer-events:auto}
+
+  footer{padding:18px; text-align:center; font-size:12px; color:var(--soft); letter-spacing:.06em}
+  footer a{color:inherit}
+
+  .leaf{position:fixed; top:-30px; pointer-events:none; font-size:18px; animation:fall linear forwards; z-index:5}
+  @keyframes fall{to{transform:translateY(110vh) rotate(var(--r)); opacity:.2}}
+  @media (prefers-reduced-motion:reduce){ .halo,.leaf{animation:none!important; display:none} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Make Everything OK</div>
+  <nav class="langs" aria-label="Language">
+    <button data-l="da">DA</button><button data-l="en">EN</button><button data-l="tr">TR</button>
+  </nav>
+</header>
+
+<main>
+  <h1 id="title"></h1>
+  <div class="stage">
+    <div class="halo"></div><div class="halo b"></div>
+    <button class="btn" id="btn"><span id="btnText"></span></button>
+    <svg class="check" viewBox="0 0 60 60" aria-hidden="true"><path d="M12 31l12 12 24-26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <p class="sub" id="sub" aria-live="polite"></p>
+  <div class="count" id="count"></div>
+  <button class="again" id="again"></button>
+</main>
+
+<footer id="foot"></footer>
+
+<script>
+const T = {
+  da:{ title:'Er alt lidt <em>for meget</em>?', btn:'Gør alt OK', idle:'Træk vejret. Tryk på knappen, når du er klar.',
+       working:['Ordner verden…','Retter skæve billeder…','Finder dine nøgler…','Laver kaffe…'],
+       done:['Sådan. Alt er OK nu.','Færdig. Det hele er på plads.','Alt er OK. Du må gerne smile.','Problemet er løst. Tag en pause.','Alt er OK. Også mandagen.'],
+       again:'Det blev uOK igen? Tryk her', count:n=>`Alt er gjort OK <b>${n}</b> ${n===1?'gang':'gange'}`,
+       foot:'Lavet med ro i København · Ingen garantier, kun gode intentioner' },
+  en:{ title:'Is everything <em>a bit much</em>?', btn:'Make it OK', idle:'Take a breath. Press the button when you are ready.',
+       working:['Fixing the world…','Straightening crooked pictures…','Finding your keys…','Brewing coffee…'],
+       done:['There. Everything is OK now.','Done. It is all sorted.','Everything is OK. You may smile.','Problem solved. Take a break.','Everything is OK. Even Monday.'],
+       again:'Not OK again? Press here', count:n=>`Everything made OK <b>${n}</b> ${n===1?'time':'times'}`,
+       foot:'Made calmly in Copenhagen · No guarantees, only good intentions' },
+  tr:{ title:'Her şey <em>biraz fazla</em> mı geldi?', btn:'Her şeyi düzelt', idle:'Derin bir nefes al. Hazır olunca butona bas.',
+       working:['Dünya düzeltiliyor…','Eğri tablolar düzeltiliyor…','Anahtarların aranıyor…','Çay demleniyor…'],
+       done:['İşte. Artık her şey yolunda.','Tamam. Her şey yerli yerinde.','Her şey yolunda. Gülümseyebilirsin.','Sorun çözüldü. Biraz mola ver.','Her şey yolunda. Pazartesi bile.'],
+       again:'Yine mi bozuldu? Buraya bas', count:n=>`Her şey <b>${n}</b> kez düzeltildi`,
+       foot:'Kopenhag’da sakince yapıldı · Garanti yok, sadece iyi niyet' }
+};
+const $ = id => document.getElementById(id);
+const store = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}} };
+let lang = store.get('meo-lang') || ((navigator.language||'en').slice(0,2).match(/da|tr/)?.[0] ?? 'en');
+let count = +store.get('meo-count') || 0, state = 'idle', lastMsg = '';
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  $('title').innerHTML = t.title; $('btnText').textContent = t.btn;
+  $('again').textContent = t.again; $('foot').textContent = t.foot;
+  $('count').innerHTML = count ? t.count(count) : '';
+  if(state==='idle') $('sub').textContent = t.idle;
+  if(state==='ok') $('sub').textContent = lastMsg = pick(t.done);
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.l===lang));
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{ lang=b.dataset.l; store.set('meo-lang',lang); render(); });
+
+function leaves(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const set=['🍃','✿','♡','✦','☼'];
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span'); s.className='leaf'; s.textContent=pick(set);
+    s.style.left=Math.random()*100+'vw'; s.style.color=pick(['#e9785a','#9db39a','#d9b46a']);
+    s.style.animationDuration=(3+Math.random()*3)+'s'; s.style.animationDelay=Math.random()*.8+'s';
+    s.style.setProperty('--r',(Math.random()*720-360)+'deg');
+    document.body.appendChild(s); setTimeout(()=>s.remove(),7000);
+  }
+}
+function chime(){
+  try{
+    const c=new (window.AudioContext||window.webkitAudioContext)();
+    [523.25,659.25,783.99].forEach((f,i)=>{
+      const o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0,c.currentTime+i*.12); g.gain.linearRampToValueAtTime(.12,c.currentTime+i*.12+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.12+1.2);
+      o.connect(g).connect(c.destination); o.start(c.currentTime+i*.12); o.stop(c.currentTime+i*.12+1.3);
+    });
+  }catch(e){}
+}
+$('btn').onclick = e => {
+  if(state!=='idle') return;
+  const r=$('btn').getBoundingClientRect(), d=document.createElement('span');
+  d.className='ripple'; d.style.width=d.style.height=r.width/2+'px';
+  d.style.left=(e.clientX-r.left||r.width/2)+'px'; d.style.top=(e.clientY-r.top||r.height/2)+'px';
+  $('btn').appendChild(d); setTimeout(()=>d.remove(),700);
+  state='working'; $('sub').textContent = pick(T[lang].working);
+  if(navigator.vibrate) navigator.vibrate(30);
+  setTimeout(()=>{
+    state='ok'; count++; store.set('meo-count',count);
+    document.body.classList.add('ok'); chime(); leaves(); render();
+  }, 1100);
+};
+$('again').onclick = () => { state='idle'; document.body.classList.remove('ok'); render(); };
+render();
+</script>
+</body>
+</html>
