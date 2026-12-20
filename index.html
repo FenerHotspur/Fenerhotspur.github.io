@@ -1101,6 +1101,26 @@
       .reveal { opacity: 1; transform: none; transition: none; }
       .work-card, .btn, .channel-card, .workshop-row { transition: none; }
     }
+  
+    /* Language Switcher (EN / TR / DA) */
+    .fh-lang {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 2px; border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .fh-lang-btn {
+      border: 0; background: transparent; color: var(--text-secondary);
+      font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
+      padding: 5px 9px; min-height: 28px; border-radius: 999px; cursor: pointer;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .fh-lang-btn:hover { color: var(--gold-light); }
+    .fh-lang-btn.active { background: var(--gold); color: #08090B; font-weight: 600; }
+    .mobile-drawer .fh-lang { margin-top: 12px; align-self: flex-start; }
+    @media (max-width: 720px) {
+      header .fh-lang { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1119,6 +1139,11 @@
         <a href="#universe">Universe</a>
         <a href="#about">About</a>
       </nav>
+            <div class="fh-lang" role="group" aria-label="Language selector">
+        <button class="fh-lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="fh-lang-btn" type="button" data-lang="tr" aria-pressed="false">TR</button>
+        <button class="fh-lang-btn" type="button" data-lang="da" aria-pressed="false">DA</button>
+      </div>
       <a href="https://github.com/FenerHotspur" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub ↗</a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <span></span>
@@ -1136,6 +1161,11 @@
       <a href="#about">About</a>
       <a href="https://github.com/FenerHotspur" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </nav>
+    <div class="fh-lang" role="group" aria-label="Language selector">
+      <button class="fh-lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button class="fh-lang-btn" type="button" data-lang="tr" aria-pressed="false">TR</button>
+      <button class="fh-lang-btn" type="button" data-lang="da" aria-pressed="false">DA</button>
+    </div>
     <p class="drawer-meta">FenerHotspur — Digital Universe · Copenhagen</p>
   </div>
 
@@ -1162,7 +1192,7 @@
       <div class="container hero-rail">
         <div class="hero-rail-group">
           <span>Base: <strong>Copenhagen</strong></span>
-          <span>Archive: <strong>25 Public Repositories</strong></span>
+          <span>Archive: <strong>26 Public Repositories</strong></span>
           <span>Focus: <strong>Games · TV · Web · Labs</strong></span>
         </div>
         <span>Built independently</span>
@@ -1823,6 +1853,7 @@
           <a href="https://fenerhotspur.github.io/anttube/" target="_blank" rel="noopener noreferrer">Holte Station</a>
           <a href="https://fenerhotspur.github.io/karincatube/" target="_blank" rel="noopener noreferrer">KarıncaTube</a>
           <a href="https://fenerhotspur.github.io/Holte/" target="_blank" rel="noopener noreferrer">Holte</a>
+          <a href="https://fenerhotspur.github.io/sefkan-arikan/" target="_blank" rel="noopener noreferrer">Sefkan Arıkan</a>
           <a href="https://www.youtube.com/@sjourneydk" target="_blank" rel="noopener noreferrer">Global Journeys</a>
         </nav>
       </div>
@@ -2126,5 +2157,6 @@
       }
     })();
   </script>
+  <script src="./i18n.js"></script>
 </body>
 </html>
